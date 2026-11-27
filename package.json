@@ -1,5 +1,42 @@
 {
   "name": "@mosdev/nestjs-workers",
   "version": "0.0.1",
-  "author": "Joost Lubach <joostlubach@gmail.com>"
+  "description": "Worker threads for NestJS applications",
+  "private": true,
+  "author": "Joost Lubach <joostlubach@gmail.com>",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "pnpm clean && pnpm build:tsc",
+    "build:tsc": "tsc -p tsconfig.prod.json",
+    "clean": "rimraf dist",
+    "lint": "eslint src --ext .ts",
+    "check": "tsc -p . --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mosdev/msgpack-codec": "workspace:^"
+  },
+  "devDependencies": {
+    "@msgpack/msgpack": "^3",
+    "@nestjs/common": "^11.2.12",
+    "@types/node": "^24.5.2",
+    "@typescript-eslint/eslint-plugin": "^8.61.0",
+    "globals": "^16.4.0",
+    "rimraf": "^6.0.1",
+    "typescript": "5.8.3",
+    "vitest": "^4.0.18",
+    "yaml": "^2.8.2",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@msgpack/msgpack": "^3",
+    "@nestjs/common": ">=10",
+    "zod": ">=4"
+  }
 }
